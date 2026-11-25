@@ -690,11 +690,11 @@ footer a { color: var(--text); }
       </div>
 
       <div class="field" id="rev-tc-field">
-        <label>TC interest (optional)</label>
+        <label>circling interest (optional)</label>
         <div class="radio-group">
           <label class="radio-option" id="tc-primary-option">
             <input type="radio" name="tc-interest" value="tc-primary">
-            <span class="radio-label">Yes — primary interest, join all sessions, TC hub</span>
+            <span class="radio-label">Yes — primary interest, join all sessions, circling house</span>
           </label>
           <label class="radio-option" id="tc-no-option">
             <input type="radio" name="tc-interest" value="tc-no">
@@ -1274,8 +1274,8 @@ function renderRooms() {
     if (filteredRooms.length === 0) {
       const contactDiv = document.createElement('div');
       contactDiv.className = 'rooms-fallback';
-      contactDiv.innerHTML = '<h4>no TC rooms available</h4>' +
-        '<p>unfortunately, there are no rooms available in the TC Hub (the Villa) for your selected dates.</p>' +
+      contactDiv.innerHTML = '<h4>no circling house rooms available</h4>' +
+        '<p>unfortunately, there are no rooms available in the circling house (the villa) for your selected dates.</p>' +
         '<p>please email us at <a href="mailto:theonlyfool@foolsvalley.com">theonlyfool@foolsvalley.com</a> to discuss availability and options.</p>';
       container.appendChild(contactDiv);
       return;
@@ -1301,7 +1301,7 @@ function renderRooms() {
     const isTCBuilding = b === 'Blue House';
 
     const h3 = document.createElement('h3');
-    let title = b === 'Old House' ? 'the old house' : b === 'Octopus House' ? 'm / octopus house' : b === 'Blue House' ? 'TC HUB - five transformational connection session a week' : 'own tent / van <span style="font-weight:400; font-style:italic; font-size:0.9rem;">(per person)</span>';
+    let title = b === 'Old House' ? 'the old house' : b === 'Octopus House' ? 'm / octopus house' : b === 'Blue House' ? 'CIRCLING HOUSE - five circling sessions a week' : 'own tent / van <span style="font-weight:400; font-style:italic; font-size:0.9rem;">(per person)</span>';
     h3.innerHTML = title;
     group.appendChild(h3);
 
@@ -1432,7 +1432,7 @@ function populateReview() {
     document.getElementById('rev-room').textContent = 'Preference: ' + (pref ? pref.value : 'not specified');
     pricingSection.style.display = 'none';
   } else if (selectedRoom) {
-    var bldg = selectedRoom.building === 'Blue House' ? 'TC Hub' : selectedRoom.building;
+    var bldg = selectedRoom.building === 'Blue House' ? 'circling house' : selectedRoom.building;
     var cleanName = selectedRoom.name.replace(/ \(\d+ beds? available\)/, '').replace(/ \(\d+ spots? available\)/, '');
     document.getElementById('rev-room').textContent = cleanName + ' \u2014 ' + bldg;
     pricingSection.style.display = 'block';
@@ -1584,7 +1584,7 @@ async function showPriceList(e) {
 }
 
 function buildPriceTable(container, rooms) {
-  var buildingLabels = {'Octopus House': 'm / octopus house', 'Old House': 'the old house', 'Blue House': 'transformational connection hub', 'Camping': 'camping'};
+  var buildingLabels = {'Octopus House': 'm / octopus house', 'Old House': 'the old house', 'Blue House': 'circling house', 'Camping': 'camping'};
   var order = ['Octopus House', 'Old House', 'Blue House', 'Camping'];
   var buildings = {};
   rooms.forEach(function(r) {
@@ -1664,12 +1664,12 @@ document.getElementById('codeword-input').addEventListener('input', function() {
     hasVipassanaCode = false;
     message.style.display = 'block';
     message.style.color = 'var(--success)';
-    message.textContent = '✓ TC May special: book May 8-9 with 2 night minimum, OR normal Monday bookings';
+    message.textContent = '✓ circling May special: book May 8-9 with 2 night minimum, OR normal Monday bookings';
 
     // Update instructions
     instructionText.textContent = 'pick your arrival Monday (or May 8-9, 2026 for short stays), then your departure day.';
     minDurationContainer.style.display = 'block';
-    minDurationText.textContent = 'TC May: 2 nights min for May 8-9 arrivals, 2 weeks min for other dates.';
+    minDurationText.textContent = 'circling May: 2 nights min for May 8-9 arrivals, 2 weeks min for other dates.';
 
     // Set calendar to May 2026
     calendarMonth = 4; // May (0-indexed)

@@ -1003,7 +1003,7 @@ APPLICATION RESPONSES
 Have you already visited Fools' Valley?
 ${app.visited || 'no'}
 
-Are you interested in practicing transformational connection?
+Are you interested in practicing circling?
 ${tcLabel}
 
 Current quest (what are you working on or moving through right now?):
