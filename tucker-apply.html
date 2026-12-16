@@ -976,7 +976,7 @@ function renderRooms() {
   const container = document.getElementById('rooms-container');
   container.innerHTML = '';
 
-  const retreatIds = ['dorm_oh', 'dorm_bh'];
+  const retreatIds = ['dorm_oh', 'dorm_bh', 'mushroom'];
   const retreatRooms = availableRooms.filter(r => retreatIds.includes(r.id));
   const privateRooms = availableRooms.filter(r => !retreatIds.includes(r.id));
 

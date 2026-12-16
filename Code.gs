@@ -8,6 +8,32 @@ const ROOMS_SHEET = 'prices';  // This has room data: IDs, names, buildings, dai
 const BOOKINGS_SHEET = 'bookings';  // Will be created if it doesn't exist
 const APPLICATIONS_SHEET = 'applications';  // Will be created automatically
 const TUCKER_APPLICATIONS_SHEET = 'tucker applications';
+// Tucker retreat only: a dorm of 5 beds in the Old House mushroom lounge. Not in the
+// 'valley rooms' calendar; availability is counted from the applications tab.
+const TUCKER_MUSHROOM = {
+  id: 'mushroom',
+  name: 'Mushroom lounge dorm',
+  desc: 'a bed in the mushroom lounge of the old house, shared with up to four other retreatants. simple, mixed.',
+  photo: '',
+  capacity: 5,
+  weeklyRate: 100
+};
+const TUCKER_COL = { roomId: 15, status: 20 }; // 0-based: P = Room ID, U = Status
+
+// Beds of a Tucker room taken in the applications tab (rows whose status is not 'no' or 'cancelled')
+function tuckerBedsBooked(roomId) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TUCKER_APPLICATIONS_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, TUCKER_COL.status + 1).getValues();
+  let n = 0;
+  for (const row of rows) {
+    if (String(row[TUCKER_COL.roomId] || '').trim() !== roomId) continue;
+    const status = String(row[TUCKER_COL.status] || '').toLowerCase().trim();
+    if (status === 'no' || status === 'cancelled') continue;
+    n++;
+  }
+  return n;
+}
 const VIPASSANA_APPLICATIONS_SHEET = 'vipassana applications';
 const NYE_APPLICATIONS_SHEET = 'nye applications';
 
@@ -500,6 +526,29 @@ function handleAvailability(e) {
           availableCount: available.availableCount,
           unit: eventParam === 'nye' ? NYE.rooms[room.id].unit : undefined,
           maxPeople: eventParam === 'nye' ? (NYE.rooms[room.id].maxPeople || 1) : undefined
+        });
+      }
+    }
+
+    if (eventParam === 'tucker') {
+      // Mushroom lounge: 5 beds in the Old House lounge, sold only for the retreat. It has no
+      // column in the calendar, so the beds left are counted from the 'tucker applications' tab.
+      const left = TUCKER_MUSHROOM.capacity - tuckerBedsBooked(TUCKER_MUSHROOM.id);
+      if (left > 0) {
+        const roomPrice = Math.round((TUCKER_MUSHROOM.weeklyRate / 7) * numDays);
+        const dailyFee = numDays * 35;
+        availableRooms.push({
+          id: TUCKER_MUSHROOM.id,
+          name: TUCKER_MUSHROOM.name + ' (' + left + ' bed' + (left === 1 ? '' : 's') + ' available)',
+          building: 'Old House',
+          desc: TUCKER_MUSHROOM.desc,
+          photo: TUCKER_MUSHROOM.photo,
+          roomPrice: roomPrice,
+          priceBreakdown: '€' + TUCKER_MUSHROOM.weeklyRate + '/week',
+          dailyFee: dailyFee,
+          totalPrice: roomPrice + dailyFee,
+          numDays: numDays,
+          availableCount: left
         });
       }
     }
@@ -1039,6 +1088,9 @@ View full application in the Applications sheet of your Google Spreadsheet.
 // TUCKER PECK RETREAT SUBMISSION
 // ============================================================
 function handleTuckerSubmission(app, ss) {
+  if (app.roomId === TUCKER_MUSHROOM.id && tuckerBedsBooked(TUCKER_MUSHROOM.id) >= TUCKER_MUSHROOM.capacity) {
+    return jsonResponse({ success: false, error: 'The mushroom lounge just filled up. Please go back and choose another bed.' });
+  }
   let sheet = ss.getSheetByName(TUCKER_APPLICATIONS_SHEET);
 
   if (!sheet) {
@@ -1095,8 +1147,8 @@ function handleTuckerSubmission(app, ss) {
     'pending'
   ]);
 
-  // Record in valley rooms calendar — except the virtual shared room (assigned manually)
-  if (app.roomId && app.roomId !== 'shared_tc' && app.roomId !== 'none') {
+  // Record in valley rooms calendar — except the rooms that have no calendar column
+  if (app.roomId && app.roomId !== 'shared_tc' && app.roomId !== TUCKER_MUSHROOM.id && app.roomId !== 'none') {
     try {
       // ISO dates parse as UTC midnight — matches the sheet's local midnight only because
       // Jan/Feb Portugal is WET (UTC+0). Don't copy this pattern for a summer event.
@@ -1822,8 +1874,8 @@ function onEdit(e) {
     Logger.log('Room ID (column Q): ' + roomId);
 
     // Shared room isn't in the calendar — nothing to update
-    if (isTucker && roomId === 'shared_tc') {
-      Logger.log('Shared room booking - no calendar entry to update');
+    if (isTucker && (roomId === 'shared_tc' || roomId === TUCKER_MUSHROOM.id)) {
+      Logger.log('Room without a calendar column - no calendar entry to update');
       return;
     }
 
