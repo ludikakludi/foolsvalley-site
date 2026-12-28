@@ -210,6 +210,35 @@
         }
         @media (max-width: 600px) { .featured-slug { height: 56px; right: 1rem; bottom: auto; top: 1.75rem; } }
 
+        /* Host your event */
+        .host-cta {
+            margin-top: 3rem;
+            padding: 2rem;
+            border: 1px solid var(--border, rgba(10,10,10,0.15));
+        }
+        .host-cta p { font-size: 1.1rem; margin-bottom: 1.2rem; }
+        .host-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--black);
+            color: var(--bg);
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            border: 1px solid var(--black);
+            transition: all 0.2s;
+        }
+        .host-btn:hover { background: transparent; color: var(--black); }
+        .host-link {
+            display: block;
+            margin-top: 1rem;
+            color: var(--gray);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-size: 0.95rem;
+        }
+
         /* Past events */
         .past-section {
             background: var(--black);
@@ -290,56 +319,6 @@
         <div class="section-label">001 / upcoming</div>
 
         <div class="events-list">
-            <a href="octopus-workshop.html" class="event-card">
-                <div class="event-date">
-                    <div class="event-date-range">Oct 31</div>
-                    <div class="event-date-year">2026</div>
-                </div>
-                <div class="event-content">
-                    <h3>how to be an octopus in the here and now?</h3>
-                    <p>an embodied, experimental one-day workshop with artist Miriam Simun. movement, sensory play and group dialogue, 11:00–16:00.</p>
-                    <span class="event-tag">workshop</span>
-                </div>
-            </a>
-
-            <a href="where-we-meet.html" class="event-card">
-                <div class="event-date">
-                    <div class="event-date-range">Nov 9–15</div>
-                    <div class="event-date-year">2026</div>
-                </div>
-                <div class="event-content">
-                    <h3>where we meet.</h3>
-                    <p>a residential intensive of circling and surrendered leadership with Martje, at the circling house. two daily sessions of circling, surrendered leadership &amp; embodiment practices. €120 + your week's booking.</p>
-                    <span class="event-tag">intensive</span>
-                </div>
-            </a>
-
-            <a href="compostings-realities.html" class="event-card featured">
-                <span class="featured-label">open call · apply by nov 1</span>
-                <div class="event-date">
-                    <div class="event-date-range">Nov 14–22</div>
-                    <div class="event-date-year">2026</div>
-                </div>
-                <div class="event-content">
-                    <h3>fools' research lab II: compos(t)ing realities</h3>
-                    <p>open call for a residency &amp; crew: dance, theater, experience design, psychosomatic and relational practices, researching immersive performance and transformative ritual. ericeira, portugal. contribution from €350.</p>
-                    <span class="event-tag">research lab</span>
-                </div>
-                <img class="featured-slug" src="assets/slugs/slug-15.svg" alt="" aria-hidden="true">
-            </a>
-
-            <a href="vipassana-retreat.html" class="event-card">
-                <div class="event-date">
-                    <div class="event-date-range">Dec 1–6</div>
-                    <div class="event-date-year">2026</div>
-                </div>
-                <div class="event-content">
-                    <h3>vipassana &amp; authentic movement retreat</h3>
-                    <p>a week of silent vipassana meditation and authentic movement.</p>
-                    <span class="event-tag">retreat</span>
-                </div>
-            </a>
-
             <a href="nye-ci-festival.html" class="event-card">
                 <div class="event-date">
                     <div class="event-date-range">Dec 28 –<br>Jan 10</div>
@@ -364,12 +343,66 @@
                 </div>
             </a>
         </div>
+
+        <div class="host-cta">
+            <p>want to bring your own retreat, training or festival to the valley?</p>
+            <a class="host-btn" href="host-your-event.html">host your event →</a>
+            <a class="host-link" href="host-your-event.html#calculator">prices and calculator for retreats and residencies</a>
+        </div>
     </section>
 
     <section class="past-section">
         <div class="section-label">002 / past</div>
 
         <div class="events-list">
+            <a href="vipassana-retreat.html" class="event-card">
+                <div class="event-date">
+                    <div class="event-date-range">Dec 1–6</div>
+                    <div class="event-date-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <h3>vipassana &amp; authentic movement retreat</h3>
+                    <p>a week of silent vipassana meditation and authentic movement.</p>
+                    <span class="event-tag">retreat</span>
+                </div>
+            </a>
+
+            <a href="compostings-realities.html" class="event-card">
+                <div class="event-date">
+                    <div class="event-date-range">Nov 14–22</div>
+                    <div class="event-date-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <h3>fools' research lab II: compos(t)ing realities</h3>
+                    <p>a residency &amp; crew: dance, theater, experience design, psychosomatic and relational practices, researching immersive performance and transformative ritual. ericeira, portugal. contribution from €350.</p>
+                    <span class="event-tag">research lab</span>
+                </div>
+            </a>
+
+            <a href="where-we-meet.html" class="event-card">
+                <div class="event-date">
+                    <div class="event-date-range">Nov 9–15</div>
+                    <div class="event-date-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <h3>where we meet.</h3>
+                    <p>a residential intensive of circling and surrendered leadership with Martje, at the circling house. two daily sessions of circling, surrendered leadership &amp; embodiment practices. €120 + your week's booking.</p>
+                    <span class="event-tag">intensive</span>
+                </div>
+            </a>
+
+            <a href="octopus-workshop.html" class="event-card">
+                <div class="event-date">
+                    <div class="event-date-range">Oct 31</div>
+                    <div class="event-date-year">2026</div>
+                </div>
+                <div class="event-content">
+                    <h3>how to be an octopus in the here and now?</h3>
+                    <p>an embodied, experimental one-day workshop with artist Miriam Simun. movement, sensory play and group dialogue, 11:00–16:00.</p>
+                    <span class="event-tag">workshop</span>
+                </div>
+            </a>
+
             <a href="https://www.assembly.contact/nita-little" target="_blank" rel="noopener" class="event-card">
                 <div class="event-date">
                     <div class="event-date-range">Oct 21–25</div>
