@@ -278,7 +278,8 @@
       summary.style.display = '';
       sArr.textContent = 'arrival: ' + formatLong(arrival);
       sDep.textContent = 'departure: ' + (departure ? formatLong(departure) : '—');
-      sN.textContent = departure ? nightsBetween(arrival, departure) + ' nights' : '';
+      var nn = departure ? nightsBetween(arrival, departure) : 0;
+      sN.textContent = departure ? nn + ' night' + (nn === 1 ? '' : 's') : '';
     }
     function updateWinter() {
       if (!(arrival && departure)) { winter.style.display = 'none'; winter.textContent = ''; return; }
