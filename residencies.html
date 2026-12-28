@@ -222,124 +222,46 @@ custom_css: |
   .facilities-list li { margin-bottom: 0.5rem; break-inside: avoid; padding-left: 1.5rem; position: relative; color: var(--gray); }
   .facilities-list li::before { content: '\2014'; position: absolute; left: 0; color: var(--gray-light); }
 
-  /* Calendar */
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid rgba(26,26,26,0.2);
-    border-radius: 4px;
-    overflow: hidden;
-  }
+  /* This winter (section 004) */
+  .winter-timings { list-style: none; max-width: 640px; margin: 0; padding: 0; }
+  .winter-timings li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; margin-bottom: 0.9rem; font-size: 1.05rem; line-height: 1.6; }
+  .winter-timings .when { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--gray); padding-top: 0.2rem; }
+  .winter-timings a { color: var(--moss); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .winter-timings a:hover { opacity: 0.7; text-decoration: none; }
+  .winter-timings .discount { color: var(--moss); }
+  .host-box { max-width: 640px; margin-top: 3rem; padding: 2rem; border: 1px solid rgba(26,26,26,0.15); border-radius: 8px; background: rgba(255,254,248,0.3); }
+  .host-box p { font-size: 1rem; line-height: 1.8; }
+  .host-box a { color: var(--moss); font-weight: 500; text-decoration: underline; }
 
-  .calendar-month {
-    border-right: 1px solid rgba(26,26,26,0.15);
-    border-bottom: 1px solid rgba(26,26,26,0.15);
-    transition: background 0.15s ease;
-  }
-
-  .calendar-month:nth-child(3n) {
-    border-right: none;
-  }
-
-  .calendar-month:nth-last-child(-n+3) {
-    border-bottom: none;
-  }
-
-  .calendar-month:hover {
-    background: rgba(255,254,248,0.5);
-  }
-
-  .month-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.6rem 0.8rem;
-    background: var(--cream);
-    border-bottom: 1px solid rgba(26,26,26,0.15);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .month-status {
-    padding: 0.8rem;
-    font-size: 0.8rem;
-    line-height: 1.4;
-  }
-
-  .status-badge {
-    display: inline-block;
-    padding: 0.2rem 0.5rem;
-    border-radius: 3px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-  }
-
-  .status-badge.open {
-    background: rgba(74, 93, 58, 0.15);
-    color: var(--moss);
-    border: 1px solid rgba(74, 93, 58, 0.3);
-  }
-
-  .status-badge.closed {
-    background: rgba(122, 122, 114, 0.15);
-    color: var(--gray);
-    border: 1px solid rgba(122, 122, 114, 0.3);
-  }
-
-  .status-badge.maybe {
-    background: rgba(139, 74, 43, 0.15);
-    color: #8b4a2b;
-    border: 1px solid rgba(139, 74, 43, 0.3);
-  }
-
-  .status-item {
-    margin-bottom: 0.3rem;
-    color: var(--gray);
-    font-size: 0.8rem;
-    line-height: 1.4;
-  }
-
-  .status-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .status-item strong {
-    color: var(--black);
-    font-weight: 500;
-  }
-
-  .calendar-link {
-    color: var(--moss);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-  }
-
-  .calendar-link:hover {
-    opacity: 0.7;
-    text-decoration: none;
-  }
-
-  .status-open {
-    background: rgba(74, 93, 58, 0.05);
-  }
-
-  .status-closed {
-    background: rgba(122, 122, 114, 0.05);
-  }
-
-  .status-maybe {
-    background: rgba(139, 74, 43, 0.05);
-  }
-
-  .status-mixed {
-    background: rgba(255, 254, 248, 0.5);
-  }
+  /* Booking calendar in the application (markup built by assets/booking-rules.js) */
+  .apply-step { margin-bottom: 3rem; }
+  .apply-step h3 { font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); margin-bottom: 1.5rem; }
+  .bk-mode { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--gray); text-align: center; margin-bottom: 0.8rem; min-height: 1.2em; letter-spacing: 0.03em; }
+  .bk-cal { background: var(--cream); border: 1px solid rgba(26,26,26,0.15); border-radius: 8px; padding: 1.2rem; }
+  .bk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .bk-head h3 { font-family: 'EB Garamond', serif; font-size: 1.3rem; font-weight: 400; margin: 0; }
+  .bk-head button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(26,26,26,0.2); background: none; color: var(--black); font-family: 'EB Garamond', serif; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .bk-head button:hover { background: var(--bg); }
+  .bk-head button:disabled { opacity: 0.25; cursor: default; background: none; }
+  .bk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+  .bk-dow { font-family: 'Space Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-light); padding: 0.4rem 0; }
+  .bk-day { min-height: 2.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 4px; font-family: 'EB Garamond', serif; font-size: 1rem; line-height: 1.1; cursor: default; transition: all 0.15s; }
+  .bk-day.is-selectable { cursor: pointer; border-color: rgba(26,26,26,0.3); }
+  .bk-day.is-selectable:hover { background: rgba(74,93,58,0.12); }
+  .bk-day.is-monday.is-selectable { font-weight: 600; }
+  .bk-day.is-disabled { color: var(--gray-light); }
+  .bk-day.is-today { border-color: var(--gray-light); border-style: dashed; }
+  .bk-day.is-event { background: var(--bg); color: var(--gray); }
+  .bk-day.is-closed { background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(26,26,26,0.12) 4px 5px); }
+  .bk-day.is-range { background: rgba(74,93,58,0.12); border-color: transparent; }
+  .bk-day.is-arrival, .bk-day.is-departure { background: var(--moss); color: var(--cream); border-color: var(--moss); }
+  .bk-tag { font-family: 'Space Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.1rem; }
+  .bk-notice { margin-top: 1rem; padding: 0.9rem 1.1rem; border: 1px solid rgba(26,26,26,0.2); border-left: 3px solid var(--moss); border-radius: 6px; font-size: 0.95rem; line-height: 1.6; background: var(--cream); }
+  .bk-notice a { color: var(--moss); }
+  .bk-winter { margin-top: 0.9rem; color: var(--moss); font-size: 0.95rem; }
+  .bk-summary { margin-top: 1rem; padding: 1rem 1.2rem; background: rgba(74,93,58,0.08); border-radius: 6px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .bk-reset { align-self: flex-start; margin-top: 0.6rem; padding: 0; border: none; background: none; color: var(--moss); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-decoration: underline; cursor: pointer; }
+  .avail-line { margin-top: 1rem; font-size: 0.95rem; color: var(--gray); font-style: italic; }
 
   /* Gallery */
   .gallery-section { padding: 0; border-top: 1px solid rgba(26,26,26,0.12); }
@@ -382,8 +304,8 @@ custom_css: |
     .room-box:first-child { border-right: 1.5px solid rgba(255,254,248,0.5); border-bottom: none; }
     .facilities-list { columns: 1; }
     .tc-title { font-size: 1.4rem; }
-    .calendar-grid { grid-template-columns: 1fr; }
-    .calendar-month { border-right: none !important; }
+    .winter-timings li { grid-template-columns: 1fr; gap: 0.1rem; }
+    .bk-cal { padding: 0.8rem; }
   }
 custom_js: |
   // Handle conditional questions visibility and required fields
@@ -426,81 +348,81 @@ custom_js: |
     applyForm.classList.add('returning-visitor');
   }
 
-  // Handle codeword on the residencies form
+  // Codeword: the rules live in assets/booking-rules.js.
+  // agartha = just name and email; shortstay = any arrival day, any length.
   var questionsWrapper = document.getElementById('questions-wrapper');
   var codewordInput = document.getElementById('codeword-input');
   var codewordMessage = document.getElementById('codeword-message');
   var hiddenRequiredFields = [];
-  var hiddenQuestionBlocks = [];
 
-  function applyFormCodeword(code) {
-    if (code === 'vipassanaam') {
-      // Vipassana & authentic movement retreat: only name, email and the "anything else" field
-      restoreFormQuestions();
-      if (questionsWrapper) {
-        Array.prototype.forEach.call(questionsWrapper.children, function(block) {
-          block.querySelectorAll('[required]').forEach(function(el) {
-            hiddenRequiredFields.push(el);
-            el.removeAttribute('required');
-          });
-          if (block.id === 'questions-field') {
-            block.querySelectorAll('.new-visitor-required').forEach(function(el) { el.style.display = 'none'; });
-          } else {
-            hiddenQuestionBlocks.push(block);
-            block.style.display = 'none';
-          }
-        });
-      }
-      codewordMessage.style.display = 'block';
-      codewordMessage.style.color = 'var(--moss)';
-      codewordMessage.textContent = '✓ vipassana & authentic movement retreat (dec 1–6) — just your name and email, plus anything you\'d like to tell us. €30/day daily fee.';
-    } else if (code === 'tcmay' || code === 'agartha') {
-      restoreFormQuestions();
-      if (questionsWrapper) {
-        hiddenRequiredFields = [];
-        questionsWrapper.querySelectorAll('[required]').forEach(function(el) {
-          hiddenRequiredFields.push(el);
-          el.removeAttribute('required');
-        });
-        questionsWrapper.style.display = 'none';
-      }
-      codewordMessage.style.display = 'block';
-      codewordMessage.style.color = 'var(--moss)';
-      if (code === 'tcmay') {
-        codewordMessage.textContent = '✓ welcome — just your name and email needed';
-      } else {
-        codewordMessage.textContent = '✓ agartha — just your name and email needed. 10% discount on accommodation will be applied.';
-      }
-    } else if (code.length > 0) {
-      restoreFormQuestions();
-      codewordMessage.style.display = 'block';
-      codewordMessage.style.color = 'var(--gray)';
-      codewordMessage.textContent = 'unrecognized codeword';
-    } else {
-      restoreFormQuestions();
-      codewordMessage.style.display = 'none';
-    }
-  }
-
-  function restoreFormQuestions() {
-    if (questionsWrapper) {
-      questionsWrapper.style.display = '';
-      hiddenQuestionBlocks.forEach(function(block) { block.style.display = ''; });
-      hiddenQuestionBlocks = [];
-      questionsWrapper.querySelectorAll('.new-visitor-required').forEach(function(el) { el.style.display = ''; });
-      hiddenRequiredFields.forEach(function(el) {
-        el.setAttribute('required', 'required');
+  function setFewerQuestions(on) {
+    if (!questionsWrapper) return;
+    if (on) {
+      if (questionsWrapper.style.display === 'none') return;
+      hiddenRequiredFields = [];
+      questionsWrapper.querySelectorAll('[required]').forEach(function(el) {
+        hiddenRequiredFields.push(el);
+        el.removeAttribute('required');
       });
+      questionsWrapper.style.display = 'none';
+    } else {
+      questionsWrapper.style.display = '';
+      hiddenRequiredFields.forEach(function(el) { el.setAttribute('required', 'required'); });
       hiddenRequiredFields = [];
       var checkedVisited = document.querySelector('input[name="visited"]:checked');
       if (checkedVisited) checkedVisited.dispatchEvent(new Event('change'));
     }
   }
 
+  function applyFormCodeword(text) {
+    var r = FoolsBooking.applyCodeword(text);
+    FoolsBooking.setCodeword(r.code);
+    codewordMessage.style.display = r.message ? 'block' : 'none';
+    codewordMessage.style.color = r.code ? 'var(--moss)' : 'var(--gray)';
+    codewordMessage.textContent = r.code ? '\u2713 ' + r.message : r.message;
+    setFewerQuestions(r.code === 'agartha');
+    calendar.reset(); // the rules may have changed: pick the dates again
+  }
   if (codewordInput) {
-    codewordInput.addEventListener('input', function() {
-      applyFormCodeword(this.value.trim().toLowerCase());
+    codewordInput.addEventListener('input', function() { applyFormCodeword(this.value); });
+  }
+
+  // Calendar: the questions appear once both dates are chosen and availability was checked
+  var questions = document.getElementById('apply-questions');
+  var availLine = document.getElementById('avail-line');
+  var arrivalInput = document.getElementById('arrival-input');
+  var departureInput = document.getElementById('departure-input');
+  var availRequest = 0;
+  var calendar = FoolsBooking.mountBookingCalendar(document.getElementById('booking-calendar'), { onChange: onDates });
+
+  function onDates(a, d) {
+    arrivalInput.value = a ? FoolsBooking.toISO(a) : '';
+    departureInput.value = d ? FoolsBooking.toISO(d) : '';
+    var req = ++availRequest;
+    if (!(a && d)) { questions.style.display = 'none'; availLine.style.display = 'none'; return; }
+    availLine.style.display = 'block';
+    availLine.textContent = 'checking availability\u2026';
+    FoolsBooking.fetchAvailability(FoolsBooking.toISO(a), FoolsBooking.toISO(d)).then(function(data) {
+      if (req !== availRequest) return; // the dates changed meanwhile
+      var n = (data.rooms || []).length;
+      if (n === 0) {
+        availLine.textContent = 'nothing free for these dates, try other dates.';
+        questions.style.display = 'none';
+        return;
+      }
+      availLine.textContent = n + (n === 1 ? ' room' : ' rooms') + ' available for these dates.';
+      revealQuestions();
+    }).catch(function() {
+      if (req !== availRequest) return;
+      availLine.textContent = 'we could not check availability right now, you can still continue.';
+      revealQuestions();
     });
+  }
+
+  function revealQuestions() {
+    var wasHidden = questions.style.display === 'none';
+    questions.style.display = 'block';
+    if (wasHidden) questions.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // Handle form submission to pass data to apply.html
@@ -570,7 +492,7 @@ custom_js: |
     <div class="how-section">
         <p>schedule is co-created. we encourage everyone to host practices, workshops, salons — on what you know and what you don't know about.</p>
         <p>arrival day is monday. minimum recommended stay: 2 weeks.</p>
-        <p>private rooms from €150-525/week, dorms from €70/week. plus a daily fee per person that includes three meals a day.</p>
+        <p>private rooms €200–600/week, dorm beds €100/week, 25% off in winter (until 31 march 2027). plus a daily fee per person that includes three meals a day.</p>
         <a href="rooms.html" class="rooms-link">rooms and facilities</a>
     </div>
 </section>
@@ -642,143 +564,15 @@ custom_js: |
 
 <section id="calendar">
     <div class="section-ornament">☽ ── ✧ ── ☾</div>
-    <div class="section-label">004 / 2026 calendar</div>
-    <div style="max-width: 900px;">
-        <div class="calendar-grid">
-            <!-- April -->
-            <div class="calendar-month">
-                <div class="month-name">April</div>
-                <div class="month-status status-mixed">
-                    <div class="status-item">
-                        <span class="status-badge open">open</span>
-                    </div>
-                    <div class="status-item">
-                        <a href="https://www.agartha.one/houseofgames" target="_blank" class="calendar-link">agartha residency</a>
-                    </div>
-                    <div class="status-item">
-                        <a href="fools-research-lab.html" class="calendar-link">1-5 fools' research lab</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- May -->
-            <div class="calendar-month">
-                <div class="month-name">May</div>
-                <div class="month-status status-mixed">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        5–6 vibecoding intensive: learn the basics of building up agent architecture
-                    </div>
-                    <div class="status-item">
-                        8–10 circling intensive
-                    </div>
-                    <div class="status-item">
-                        21–24 gaga and yoga retreat
-                    </div>
-                    <div class="status-item">
-                        <strong>circling house:</strong> <a href="#tc" class="calendar-link">circling residency</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- June -->
-            <div class="calendar-month">
-                <div class="month-name">June</div>
-                <div class="month-status status-open">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        <strong>circling house:</strong> <a href="#tc" class="calendar-link">circling residency</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- July -->
-            <div class="calendar-month">
-                <div class="month-name">July</div>
-                <div class="month-status status-closed">
-                    <span class="status-badge closed">closed</span>
-                    <div class="status-item">
-                        private residency <a href="https://ourdream.house/" class="calendar-link">Dream House</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- August -->
-            <div class="calendar-month">
-                <div class="month-name">August</div>
-                <div class="month-status status-open">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        <a href="summer-camp.html" class="calendar-link">summer camp</a> — residency curated by Katya Selenkina
-                    </div>
-                    <div class="status-item">
-                        open for events hosting
-                    </div>
-                </div>
-            </div>
-
-            <!-- September -->
-            <div class="calendar-month">
-                <div class="month-name">September</div>
-                <div class="month-status status-open">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        <strong>circling house:</strong> <a href="#tc" class="calendar-link">circling residency</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- October -->
-            <div class="calendar-month">
-                <div class="month-name">October</div>
-                <div class="month-status status-mixed">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        21–25 <a href="https://www.assembly.contact/nita-little" target="_blank" rel="noopener" class="calendar-link">somatic research training for life &amp; ensemble practice with Nita Little</a>
-                    </div>
-                    <div class="status-item">
-                        31 <a href="octopus-workshop.html" class="calendar-link">how to be an octopus in the here and now? — workshop with Miriam Simun</a>
-                    </div>
-                    <div class="status-item">
-                        <strong>circling house:</strong> <a href="#tc" class="calendar-link">circling residency</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- November -->
-            <div class="calendar-month">
-                <div class="month-name">November</div>
-                <div class="month-status status-mixed">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        9–15 <a href="where-we-meet.html" class="calendar-link">where we meet. — circling &amp; surrendered leadership intensive</a>
-                    </div>
-                    <div class="status-item">
-                        14–22 <a href="compostings-realities.html" class="calendar-link">fools' research lab II: compos(t)ing realities</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- December -->
-            <div class="calendar-month">
-                <div class="month-name">December</div>
-                <div class="month-status status-mixed">
-                    <span class="status-badge open">open</span>
-                    <div class="status-item">
-                        1–6 <a href="vipassana-retreat.html" class="calendar-link">vipassana & authentic movement retreat</a>
-                    </div>
-                    <div class="status-item">
-                        28 dec – 10 jan <a href="nye-ci-festival.html" class="calendar-link">new year contact improvisation festival</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div style="margin-top: 3rem; padding: 2rem; border: 1px solid rgba(26,26,26,0.15); border-radius: 8px; background: rgba(255,254,248,0.3);">
-            <p style="font-size: 1rem; line-height: 1.8;">
-                want to host your own residency or event? → message <a href="mailto:theonlyfool@foolsvalley.com" style="color: var(--moss); font-weight: 500; text-decoration: underline;">theonlyfool@foolsvalley.com</a> and check out <a href="venue.html" style="color: var(--moss); font-weight: 500; text-decoration: underline;">venue page</a>
-            </p>
-        </div>
+    <div class="section-label">004 / this winter</div>
+    <ul class="winter-timings">
+        <li><span class="when">28 dec – 10 jan</span><span><a href="nye-ci-festival.html">new year contact improvisation festival</a></span></li>
+        <li><span class="when">11 – 29 jan</span><span>winter residencies · arrive monday 11 or monday 18 january · <span class="discount">25% off accommodation</span></span></li>
+        <li><span class="when">29 jan – 5 feb</span><span><a href="tucker-retreat.html">meditation retreat with Tucker Peck</a></span></li>
+        <li><span class="when">from monday 15 feb</span><span>residencies · <span class="discount">winter discount until 31 march</span></span></li>
+    </ul>
+    <div class="host-box">
+        <p>want to bring your own retreat, training or festival here? → <a href="host-your-event.html">host your event</a></p>
     </div>
 </section>
 
@@ -806,13 +600,30 @@ custom_js: |
 </section>
 
 <section class="apply-section" id="apply">
+<script src="assets/booking-rules.js"></script>
     <div style="max-width: 720px; margin: 0 auto;">
         <div class="section-ornament" style="color: var(--moss); opacity: 0.3;">☽ ✧ ☾</div>
         <div class="section-label">006 / apply</div>
         <h2 style="font-family: 'EB Garamond', serif; font-size: 3rem; font-weight: 400; margin-bottom: 1rem; letter-spacing: -0.02em;">who are you & what are you up to?</h2>
-        <p style="font-size: 1rem; color: var(--gray); max-width: 450px; margin-bottom: 3rem; line-height: 1.7;">we curate each month's group. the application has some practical questions and some fun ones.</p>
+        <p style="font-size: 1rem; color: var(--gray); max-width: 450px; margin-bottom: 3rem; line-height: 1.7;">first check your dates, then tell us about yourself. we curate each month's group; the application has some practical questions and some fun ones.</p>
 
         <form id="apply-form" action="apply.html" method="get">
+            <div class="apply-step" id="apply-dates">
+                <h3>1 · check dates availability</h3>
+                <div style="margin-bottom: 1.5rem; max-width: 360px;">
+                    <label style="display: block; font-size: 1rem; margin-bottom: 0.4rem; font-weight: 500;">codeword <span style="font-weight: 400; color: var(--gray); font-size: 0.9rem;">(optional)</span></label>
+                    <input type="text" name="codeword" id="codeword-input" autocomplete="off" placeholder="enter if you have one" style="width: 100%; padding: 0.8rem 1rem; font-family: 'EB Garamond', serif; font-size: 1.05rem; border: 1px solid rgba(26,26,26,0.2); border-radius: 6px; background: var(--cream); color: var(--black); line-height: 1.6;" />
+                    <div id="codeword-message" style="margin-top: 0.5rem; font-size: 0.85rem; display: none;"></div>
+                </div>
+                <div id="booking-calendar"></div>
+                <p id="avail-line" class="avail-line" style="display: none;"></p>
+                <input type="hidden" name="arrival" id="arrival-input">
+                <input type="hidden" name="departure" id="departure-input">
+            </div>
+
+            <div id="apply-questions" class="apply-step" style="display: none;">
+            <h3>2 · about you</h3>
+
             <div style="margin-bottom: 2rem;">
                 <label style="display: block; font-size: 1rem; margin-bottom: 0.4rem; font-weight: 500;">what's your name? *</label>
                 <input type="text" name="name" required placeholder="your name" style="width: 100%; padding: 0.8rem 1rem; font-family: 'EB Garamond', serif; font-size: 1.05rem; border: 1px solid rgba(26,26,26,0.2); border-radius: 6px; background: var(--cream); color: var(--black); line-height: 1.6;" />
@@ -821,12 +632,6 @@ custom_js: |
             <div style="margin-bottom: 2rem;">
                 <label style="display: block; font-size: 1rem; margin-bottom: 0.4rem; font-weight: 500;">email *</label>
                 <input type="email" name="email" required placeholder="you@example.com" style="width: 100%; padding: 0.8rem 1rem; font-family: 'EB Garamond', serif; font-size: 1.05rem; border: 1px solid rgba(26,26,26,0.2); border-radius: 6px; background: var(--cream); color: var(--black); line-height: 1.6;" />
-            </div>
-
-            <div style="margin-bottom: 2rem;">
-                <label style="display: block; font-size: 1rem; margin-bottom: 0.4rem; font-weight: 500;">codeword <span style="font-weight: 400; color: var(--gray); font-size: 0.9rem;">(optional)</span></label>
-                <input type="text" name="codeword" id="codeword-input" autocomplete="off" placeholder="enter if you have one" style="width: 100%; padding: 0.8rem 1rem; font-family: 'EB Garamond', serif; font-size: 1.05rem; border: 1px solid rgba(26,26,26,0.2); border-radius: 6px; background: var(--cream); color: var(--black); line-height: 1.6;" />
-                <div id="codeword-message" style="margin-top: 0.5rem; font-size: 0.85rem; display: none;"></div>
             </div>
 
             <div id="questions-wrapper">
@@ -915,7 +720,8 @@ custom_js: |
 
             </div><!-- end questions-wrapper -->
 
-            <button type="submit" style="display: inline-block; padding: 1rem 2rem; border: 1px solid var(--black); background: var(--black); color: var(--bg); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.15em; transition: all 0.2s; cursor: pointer;">continue to dates & rooms →</button>
+            <button type="submit" style="display: inline-block; padding: 1rem 2rem; border: 1px solid var(--black); background: var(--black); color: var(--bg); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.15em; transition: all 0.2s; cursor: pointer;">continue to rooms →</button>
+            </div><!-- end apply-questions -->
 
             <p style="margin-top: 3rem; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--gray);">questions → <a href="mailto:theonlyfool@foolsvalley.com" style="color: var(--gray);">theonlyfool@foolsvalley.com</a></p>
         </form>
