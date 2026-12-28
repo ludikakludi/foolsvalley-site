@@ -8,6 +8,7 @@ baseurl: ""
 # Build settings
 markdown: kramdown
 exclude:
+  - tests
   - README.md
   - Gemfile
   - Gemfile.lock

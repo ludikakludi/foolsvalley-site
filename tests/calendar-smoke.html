@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>booking calendar smoke test</title>
+<style>
+  body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+  .bk-mode { font-size: 0.85rem; color: #666; text-align: center; margin-bottom: 0.5rem; }
+  .bk-head { display: flex; justify-content: space-between; align-items: center; }
+  .bk-head button { width: 2rem; height: 2rem; cursor: pointer; }
+  .bk-head button:disabled { opacity: 0.3; cursor: default; }
+  .bk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .bk-dow { font-size: 0.7rem; text-transform: uppercase; color: #888; padding: 0.4rem 0; }
+  .bk-day { padding: 0.5rem 0; border: 1px solid transparent; border-radius: 4px; display: flex; flex-direction: column; align-items: center; min-height: 2.4rem; }
+  .bk-day.is-selectable { cursor: pointer; border-color: #999; }
+  .bk-day.is-selectable:hover { background: #eee; }
+  .bk-day.is-disabled { color: #bbb; }
+  .bk-day.is-past { color: #ddd; }
+  .bk-day.is-monday.is-selectable .bk-num { font-weight: bold; }
+  .bk-day.is-today { outline: 1px dashed #333; }
+  .bk-day.is-arrival, .bk-day.is-departure { background: #333; color: #fff; }
+  .bk-day.is-range { background: #ddd; }
+  .bk-day.is-event { background: #fde9c9; }
+  .bk-day.is-closed { background: repeating-linear-gradient(45deg, transparent 0 4px, #ccc 4px 5px); }
+  .bk-tag { font-size: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .bk-notice { border: 1px solid #c33; padding: 0.6rem; margin-top: 0.8rem; font-size: 0.9rem; }
+  .bk-winter { color: #2a6; margin-top: 0.6rem; font-size: 0.9rem; }
+  .bk-summary { background: #f3f3f3; padding: 0.8rem; margin-top: 0.8rem; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .bk-reset { align-self: flex-start; margin-top: 0.4rem; cursor: pointer; }
+  pre { background: #222; color: #9f9; padding: 0.8rem; font-size: 0.75rem; max-height: 10rem; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>booking calendar smoke test</h1>
+<p><label>codeword <input id="cw" placeholder="shortstay / agartha"></label> <span id="cwmsg"></span></p>
+<div id="cal"></div>
+<h3>onChange log</h3>
+<pre id="log"></pre>
+<script src="../assets/booking-rules.js"></script>
+<script>
+  var log = document.getElementById('log');
+  var cal = FoolsBooking.mountBookingCalendar(document.getElementById('cal'), {
+    onChange: function (a, d) {
+      log.textContent = (a ? FoolsBooking.toISO(a) : 'null') + ' -> ' + (d ? FoolsBooking.toISO(d) : 'null') + '\n' + log.textContent;
+    }
+  });
+  document.getElementById('cw').addEventListener('input', function () {
+    var r = FoolsBooking.applyCodeword(this.value);
+    FoolsBooking.setCodeword(r.code);
+    document.getElementById('cwmsg').textContent = r.message;
+    cal.reset();
+  });
+</script>
+</body>
+</html>
