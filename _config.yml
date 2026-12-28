@@ -9,6 +9,7 @@ baseurl: ""
 markdown: kramdown
 exclude:
   - tests
+  - docs
   - README.md
   - Gemfile
   - Gemfile.lock
