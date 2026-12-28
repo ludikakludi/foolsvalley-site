@@ -109,6 +109,42 @@ const EVENT_BLOCKS = [
   // Add more event blocks here as needed
 ];
 
+// Winter discount on accommodation: every night from 11 Jan 2027 up to and
+// including 31 Mar 2027 is 25% off. 'until' is exclusive. The same dates live
+// in assets/booking-rules.js on the website; change both together.
+const WINTER = { discount: 0.25, from: '2027-01-11', until: '2027-04-01' };
+
+function parseISODateLocal(iso) {
+  const p = String(iso).split('-');
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+// Nights of a stay (from inclusive, to exclusive) that fall in the winter window
+function winterNightsFor(fromISO, toISO) {
+  const start = parseISODateLocal(fromISO);
+  const end = parseISODateLocal(toISO);
+  const wFrom = parseISODateLocal(WINTER.from).getTime();
+  const wUntil = parseISODateLocal(WINTER.until).getTime();
+  let n = 0;
+  for (let d = new Date(start); d.getTime() < end.getTime(); d.setDate(d.getDate() + 1)) {
+    const t = d.getTime();
+    if (t >= wFrom && t < wUntil) n++;
+  }
+  return n;
+}
+
+// Residency price with the winter discount applied pro rata to the winter nights
+function applyWinterDiscount(pricing, numDays, fromISO, toISO) {
+  const w = winterNightsFor(fromISO, toISO);
+  if (w <= 0 || numDays <= 0) return pricing;
+  const pct = Math.round(WINTER.discount * 100);
+  const roomPrice = Math.round(pricing.roomPrice - pricing.roomPrice * (w / numDays) * WINTER.discount);
+  const note = (w >= numDays)
+    ? ' · winter discount −' + pct + '%'
+    : ' · winter discount on ' + w + ' of ' + numDays + ' nights';
+  return { roomPrice: roomPrice, priceBreakdown: pricing.priceBreakdown + note };
+}
+
 // Composite Rooms - one bookable unit made of several calendar columns.
 // The whole apartment is free only when both of its rooms are free, and a
 // whole-apartment booking is written into both columns. Each half can also be
@@ -506,7 +542,7 @@ function handleAvailability(e) {
           };
           dailyFee = part.food;
         } else {
-          pricing = calculateRoomPrice(room.daily, room.weekly, room.twoWeek, room.monthly, numDays);
+          pricing = applyWinterDiscount(calculateRoomPrice(room.daily, room.weekly, room.twoWeek, room.monthly, numDays), numDays, from, to);
           dailyFee = numDays * normalDailyFeeRate;
         }
 
